@@ -1,0 +1,22 @@
+# Public site contains previews only.
+*.png
+*.jpg
+*.jpeg
+*.avif
+*.heic
+*.py
+*.ps1
+*.cmd
+*.log
+__pycache__/
+.sukisuki_venv/
+*browser_profile*/
+thumbs/
+originals/
+work/
+atlas-tools/
+cards_manifest.*
+download_results.json
+collected_cards.html
+build_report.json
+test_report.json
