@@ -57,10 +57,17 @@
   const categoryCards=()=>cards.filter(c=>(!state.group||c.groups.includes(state.group))&&
     (!state.member||c.persons.includes(state.member))&&(!state.pack||c.pack===state.pack));
   const inDirectory=()=>!!primary[state.view]&&!state[primary[state.view]];
+  function commemorativeCover(name){
+    const candidates=cards.filter(c=>c.pack===name&&c.kind==='promo').sort((a,b)=>collator.compare(a.id,b.id));
+    if(!candidates.length)return '';
+    let hash=2166136261;
+    for(const char of name)hash=Math.imul(hash^char.codePointAt(0),16777619)>>>0;
+    return candidates[hash%candidates.length].thumb;
+  }
   function media(type,name,related=[]){
     const entry=catalogue[type]?.[name]||{};
     const cover=type==='packs'?null:(related.find(c=>c.persons.length===1)||related[0]);
-    const image=entry.image||cover?.thumb||'';
+    const image=entry.image||(type==='packs'?commemorativeCover(name):cover?.thumb)||'';
     const banner=entry.banner||image;
     const color=/^#[\da-f]{6}$/i.test(entry.color||'')?entry.color:'#f0eafb';
     return {image,banner,color,fallback:cover?.thumb||'',official:!!entry.image};
@@ -71,7 +78,7 @@
       ' alt="'+esc(alt)+'" loading="'+loading+'" decoding="async" draggable="false">';
   }
   function packMediaMarkup(item,cls='',loading='lazy'){
-    if(item.image)return '<img class="'+esc(cls)+'" src="'+esc(item.image)+'" data-pack-cover="true" alt="" loading="'+loading+'" decoding="async" draggable="false">';
+    if(item.image)return '<img class="'+esc(cls)+(item.official?'':' sample-pack-cover')+'" src="'+esc(item.image)+'" data-pack-cover="true" alt="" loading="'+loading+'" decoding="async" draggable="false">';
     return '<span class="'+esc(cls)+' image-placeholder pack-cover-placeholder" role="img" aria-label="'+esc(t('packCoverUnavailable'))+'"><span aria-hidden="true">▤</span><small>'+esc(t('packCoverUnavailable'))+'</small></span>';
   }
   function expandFiltersWhenNeeded(){

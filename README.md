@@ -9,7 +9,7 @@
 上のリンクからすぐに使えます。インストールは不要です。
 
 - **探す**：「すべて」「グループ」「メンバー」「パック」から選択。グループのロゴ・メンバーの顔写真・パックの表紙を押すと、そのカードを表示します。上部の横並びの画像で切り替え、「一覧に戻る」で選び直せます。
-
+- **表紙**：公式のパック表紙を使用。公式表紙のない記念カードは、収録カードから選んだ SAMPLE 画像を表紙にします。
 - **言語**：右上で日本語・简体中文・繁體中文・English を選択。初期表示は日本語です。メンバー名・パック名は原文のままです。
 - **絞り込み**：「検索・絞り込み」を開くと、名前・パック名の検索、グループ・メンバー・パック・レア度の指定ができます。
 - **並び順**：下表の4種類から選べます。パック一覧も公式サイトのリリース順（新しい順）です。公式一覧にないパックは最後に表示します。
@@ -30,7 +30,7 @@
 点击上方链接即可使用，无需安装。
 
 - **查找**：选择“全部、团体、成员、卡包”，点击团体标志、成员头像或卡包封面查看卡片。顶部横向图片栏可切换对象，“返回目录”可重新选择。
-
+- **封面**：优先使用官方卡包封面；没有官方封面的纪念卡，从已收录卡片中固定选一张 SAMPLE 预览作封面。
 - **语言**：右上角可选日语、简体中文、繁體中文和英文，默认日语。成员姓名、卡包名称保留原文。
 - **筛选**：展开“搜索与筛选”，可搜索姓名或卡包名称，也可组合团体、成员、卡包和星级条件。
 - **排序**：提供以下四种方式。卡包目录也采用官网发行顺序，最新优先；官方目录未列出的卡包放在最后。
@@ -51,7 +51,7 @@
 點選上方連結即可使用，無須安裝。
 
 - **尋找**：選擇「全部、團體、成員、卡包」，點選團體標誌、成員頭像或卡包封面查看卡片。頂部橫向圖片列可切換對象，「返回目錄」可重新選擇。
-
+- **封面**：優先使用官方卡包封面；沒有官方封面的紀念卡，從已收錄卡片中固定選一張 SAMPLE 預覽作封面。
 - **語言**：右上角可選日語、简体中文、繁體中文和英文，預設日語。成員姓名、卡包名稱保留原文。
 - **篩選**：展開「搜尋與篩選」，可搜尋姓名或卡包名稱，也可組合團體、成員、卡包和星級條件。
 - **排序**：提供以下四種方式。卡包目錄也採用官網發行順序，最新優先；官方目錄未列出的卡包放在最後。
@@ -72,7 +72,7 @@
 Open the link above to use the atlas. No installation is needed.
 
 - **Browse**: Choose All, Groups, Members or Packs. Select a group logo, member portrait or pack cover to see its cards. Use the image strip to switch, or “Back to directory” to choose again.
-
+- **Covers**: Official pack covers take priority. Commemorative cards without an official cover use a fixed SAMPLE preview selected from the included cards.
 - **Language**: Choose Japanese, Simplified Chinese, Traditional Chinese or English at the top right. Japanese is the default. Member and pack names keep their original spelling.
 - **Filters**: Expand “Search & filters” to search member or pack names, or combine group, member, pack and star filters.
 - **Sorting**: Choose one of the four orders below. The pack directory also follows the official release order, newest first. Packs missing from the official list appear last.
