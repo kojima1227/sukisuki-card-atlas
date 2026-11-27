@@ -12,11 +12,12 @@
 
 - **言語**：右上で日本語・简体中文・繁體中文・English を選択。初期表示は日本語です。メンバー名・パック名は原文のままです。
 - **絞り込み**：「検索・絞り込み」を開くと、名前・パック名の検索、グループ・メンバー・パック・レア度の指定ができます。
-- **並び順**：下表の3種類から選べます。
+- **並び順**：下表の4種類から選べます。パック一覧も公式サイトのリリース順（新しい順）です。公式一覧にないパックは最後に表示します。
 
 | 並び順 | 表示順 |
 | --- | --- |
-| レア度（初期設定） | 星の多い順 → 同じ星数ではパック別。PROMO は最後。 |
+| リリース順（初期設定） | 公式サイトのパック順（新しい順）→ 同じパックでは星の多い順。 |
+| レア度 | 星の多い順 → 同じ星数ではパック別。PROMO は最後。 |
 | パック | パック別 → 同じパックでは星の多い順。 |
 | 名前の五十音順 | 名前の読み順 → 同じ名前ではパック別 → 星の多い順。 |
 
@@ -32,11 +33,12 @@
 
 - **语言**：右上角可选日语、简体中文、繁體中文和英文，默认日语。成员姓名、卡包名称保留原文。
 - **筛选**：展开“搜索与筛选”，可搜索姓名或卡包名称，也可组合团体、成员、卡包和星级条件。
-- **排序**：提供以下三种方式。
+- **排序**：提供以下四种方式。卡包目录也采用官网发行顺序，最新优先；官方目录未列出的卡包放在最后。
 
 | 排序方式 | 排列规则 |
 | --- | --- |
-| 星级（默认） | 星级从高到低 → 同星级按卡包归组。PROMO 放在最后。 |
+| 发行顺序（默认） | 官网卡包顺序，最新优先 → 同卡包内星级从高到低。 |
+| 星级 | 星级从高到低 → 同星级按卡包归组。PROMO 放在最后。 |
 | 卡包 | 按卡包归组 → 同卡包内星级从高到低。 |
 | 姓名五十音 | 按姓名日语读音 → 同姓名按卡包归组 → 星级从高到低。 |
 
@@ -52,11 +54,12 @@
 
 - **語言**：右上角可選日語、简体中文、繁體中文和英文，預設日語。成員姓名、卡包名稱保留原文。
 - **篩選**：展開「搜尋與篩選」，可搜尋姓名或卡包名稱，也可組合團體、成員、卡包和星級條件。
-- **排序**：提供以下三種方式。
+- **排序**：提供以下四種方式。卡包目錄也採用官網發行順序，最新優先；官方目錄未列出的卡包放在最後。
 
 | 排序方式 | 排列規則 |
 | --- | --- |
-| 星級（預設） | 星級由高至低 → 同星級依卡包歸組。PROMO 放在最後。 |
+| 發行順序（預設） | 官網卡包順序，最新優先 → 同卡包內星級由高至低。 |
+| 星級 | 星級由高至低 → 同星級依卡包歸組。PROMO 放在最後。 |
 | 卡包 | 依卡包歸組 → 同卡包內星級由高至低。 |
 | 姓名五十音 | 依姓名日語讀音 → 同姓名依卡包歸組 → 星級由高至低。 |
 
@@ -72,11 +75,12 @@ Open the link above to use the atlas. No installation is needed.
 
 - **Language**: Choose Japanese, Simplified Chinese, Traditional Chinese or English at the top right. Japanese is the default. Member and pack names keep their original spelling.
 - **Filters**: Expand “Search & filters” to search member or pack names, or combine group, member, pack and star filters.
-- **Sorting**: Choose one of the following orders.
+- **Sorting**: Choose one of the four orders below. The pack directory also follows the official release order, newest first. Packs missing from the official list appear last.
 
 | Sort | Order |
 | --- | --- |
-| Stars (default) | Highest rating first → grouped by pack within each rating. PROMO cards appear last. |
+| Release order (default) | Official pack order, newest first → highest rating first within each pack. |
+| Stars | Highest rating first → grouped by pack within each rating. PROMO cards appear last. |
 | Pack | Grouped by pack → highest rating first within each pack. |
 | Name (kana) | Japanese gojūon order → grouped by pack within each name → highest rating first. |
 

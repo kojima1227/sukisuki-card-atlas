@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>SUKISUKI · カード図鑑</title>
-  <link rel="stylesheet" href="atlas.css?v=category-v2">
+  <link rel="stylesheet" href="atlas.css?v=release-v3">
 </head>
 <body data-view="cards" data-detail="false">
 <div class="app-shell">
@@ -56,7 +56,7 @@
       </form>
       </details>
       <div id="active-filters" class="active-filters" aria-label="已选筛选" data-i18n-aria="activeFilters" hidden></div>
-      <div class="results-toolbar"><div id="result-count" role="status" aria-live="polite">図鑑を読み込み中…</div><div class="result-options"><label><span class="visually-hidden" data-i18n="sortLabel">排序</span><select id="sort-order" aria-label="排序" data-i18n-aria="sortLabel"><option value="rarity" selected>レア度の高い順 · パック別</option><option value="pack">パック別 · レア度の高い順</option><option value="member">名前の五十音順 · パック別</option></select></label><label><span class="visually-hidden" data-i18n="pageSizeLabel">每页数量</span><select id="page-size" aria-label="每页数量" data-i18n-aria="pageSizeLabel"><option value="24">24 枚 / ページ</option><option value="48">48 枚 / ページ</option><option value="96">96 枚 / ページ</option></select></label></div></div>
+      <div class="results-toolbar"><div id="result-count" role="status" aria-live="polite">図鑑を読み込み中…</div><div class="result-options"><label><span class="visually-hidden" data-i18n="sortLabel">排序</span><select id="sort-order" aria-label="排序" data-i18n-aria="sortLabel"><option value="release" selected>リリース順・新しい順</option><option value="rarity">レア度の高い順 · パック別</option><option value="pack">パック別 · レア度の高い順</option><option value="member">名前の五十音順 · パック別</option></select></label><label><span class="visually-hidden" data-i18n="pageSizeLabel">每页数量</span><select id="page-size" aria-label="每页数量" data-i18n-aria="pageSizeLabel"><option value="24">24 枚 / ページ</option><option value="48">48 枚 / ページ</option><option value="96">96 枚 / ページ</option></select></label></div></div>
       <div id="card-grid" class="card-grid" aria-label="卡片列表" data-i18n-aria="cardList"></div>
       <div id="index-grid" class="index-grid" aria-label="分类索引" data-i18n-aria="indexList" hidden></div>
       <div id="empty-state" class="empty-state" hidden><div aria-hidden="true">✧</div><h2 data-i18n="emptyTitle">カードが見つかりませんでした</h2><p id="empty-message">キーワードや絞り込み条件を変えてみてください。</p><button id="empty-reset" class="primary-button" data-i18n="showAll">查看すべてのカード</button></div>
@@ -78,12 +78,12 @@
   <div class="detail-layout"><div class="detail-image-area"><button id="detail-prev" class="detail-arrow" aria-label="上一张卡片" data-i18n-aria="prevCard">‹</button><img id="detail-image" alt="" draggable="false"><button id="detail-next" class="detail-arrow next" aria-label="下一张卡片" data-i18n-aria="nextCard">›</button></div><div class="detail-info"><div class="eyebrow" data-i18n="detailEyebrow">カード詳細</div><div id="detail-version" class="detail-version"></div><h2 id="detail-title"></h2><div id="detail-stars" class="detail-stars"></div><dl><dt data-i18n="detailPack">パック名</dt><dd id="detail-pack"></dd><dt data-i18n="detailVersion">バージョン</dt><dd id="detail-note"></dd></dl><div id="detail-warning" class="detail-warning" hidden></div><div class="detail-actions"><button id="detail-favorite" class="primary-button">♡ お気に入りに追加</button></div><p class="preview-note" data-i18n="previewNote">圧縮プレビューです。高解像度の原画像は提供していません。</p><p id="detail-position" class="detail-position"></p><p class="keyboard-tip" data-i18n="keyboardTip">← → カードを切り替え · Esc で閉じる</p></div></div>
 </dialog>
 
-<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"><button id="help-close" class="dialog-close icon-button" aria-label="关闭说明" data-i18n-aria="helpClose">×</button><div class="eyebrow" data-i18n="helpEyebrow">この図鑑について</div><h2 id="help-title" data-i18n="helpTitle">図鑑の使い方</h2><p data-i18n="helpP1">グループ・メンバー・パック・レア度を組み合わせて絞り込めます。ページを切り替え、カードを選ぶとプレビューを確認できます。</p><p data-i18n="helpP2">“お気に入り”只保存在当前浏览器中。双人卡会同时出现在两位人物的筛选结果中。</p><p data-i18n="helpP3">プロモーション・記念カードは PROMO に分類され、星によるレア度は付いていません。</p><p data-i18n="helpP4">SAMPLE 透かし入りの圧縮プレビューのみを掲載しています。高解像度の原画像やそのURLは含まれません。</p><p data-i18n="sortHelp">初期表示はレア度の高い順で、同じレア度のカードはパックごとにまとめます。名前は読みの五十音順でも並べ替えられます。</p><p data-i18n="sourceNamesNote"></p><div class="help-foot" id="data-note"></div></dialog>
+<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"><button id="help-close" class="dialog-close icon-button" aria-label="关闭说明" data-i18n-aria="helpClose">×</button><div class="eyebrow" data-i18n="helpEyebrow">この図鑑について</div><h2 id="help-title" data-i18n="helpTitle">図鑑の使い方</h2><p data-i18n="helpP1">グループ・メンバー・パック・レア度を組み合わせて絞り込めます。ページを切り替え、カードを選ぶとプレビューを確認できます。</p><p data-i18n="helpP2">“お気に入り”只保存在当前浏览器中。双人卡会同时出现在两位人物的筛选结果中。</p><p data-i18n="helpP3">プロモーション・記念カードは PROMO に分類され、星によるレア度は付いていません。</p><p data-i18n="helpP4">SAMPLE 透かし入りの圧縮プレビューのみを掲載しています。高解像度の原画像やそのURLは含まれません。</p><p data-i18n="sortHelp">初期表示は公式サイトのパックのリリース順（新しい順）です。同じパック内ではレア度の高い順に並びます。レア度順・パック順・名前の五十音順にも切り替えられます。公式一覧にないパックは最後に表示します。</p><p data-i18n="sourceNamesNote"></p><div class="help-foot" id="data-note"></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <noscript>请启用 JavaScript / JavaScript を有効にしてください / Please enable JavaScript.</noscript>
-<script src="data.js?v=category-v2"></script>
-<script src="catalogue.js?v=category-v2"></script>
-<script src="i18n.js?v=category-v2"></script>
-<script src="atlas.js?v=category-v2"></script>
+<script src="data.js?v=release-v3"></script>
+<script src="catalogue.js?v=release-v3"></script>
+<script src="i18n.js?v=release-v3"></script>
+<script src="atlas.js?v=release-v3"></script>
 </body>
 </html>

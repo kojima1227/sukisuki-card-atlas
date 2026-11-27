@@ -26,10 +26,15 @@
   const packName=c=>c.pack;
   const packOption=p=>p.name;
   const catalogue=window.ATLAS_CATALOGUE||{groups:{},members:{},packs:{}};
+  const releaseNames=Array.isArray(catalogue.packOrder)?catalogue.packOrder:[];
+  const releaseRanks=new Map(releaseNames.map((name,index)=>[name,index]));
+  const releaseRank=name=>releaseRanks.get(name)??Number.MAX_SAFE_INTEGER;
+  const compareReleasePacks=(a,b)=>releaseRank(a.name)-releaseRank(b.name)||collator.compare(a.name,b.name);
+  const orderedPacks=[...D.packs].sort(compareReleasePacks);
   let favorites;
   try {favorites = new Set(JSON.parse(safeStore.get('sukisuki-atlas-favorites') || '[]').filter(id => byId.has(id)));}
   catch {favorites = new Set();}
-  const defaults = {view:'cards',q:'',group:'',member:'',pack:'',rarity:'',sort:'rarity',size:24,page:1};
+  const defaults = {view:'cards',q:'',group:'',member:'',pack:'',rarity:'',sort:'release',size:24,page:1};
   let state = {...defaults};
   let results = [];
   let listing = [];
@@ -54,7 +59,7 @@
   const inDirectory=()=>!!primary[state.view]&&!state[primary[state.view]];
   function media(type,name,related=[]){
     const entry=catalogue[type]?.[name]||{};
-    const cover=related.find(c=>c.persons.length===1)||related[0];
+    const cover=type==='packs'?null:(related.find(c=>c.persons.length===1)||related[0]);
     const image=entry.image||cover?.thumb||'';
     const banner=entry.banner||image;
     const color=/^#[\da-f]{6}$/i.test(entry.color||'')?entry.color:'#f0eafb';
@@ -64,6 +69,10 @@
     if(!src)return '<span class="'+esc(cls)+' image-placeholder" aria-hidden="true">✦</span>';
     return '<img class="'+esc(cls)+'" src="'+esc(src)+'"'+(fallback&&fallback!==src?' data-fallback="'+esc(fallback)+'"':'')+
       ' alt="'+esc(alt)+'" loading="'+loading+'" decoding="async" draggable="false">';
+  }
+  function packMediaMarkup(item,cls='',loading='lazy'){
+    if(item.image)return '<img class="'+esc(cls)+'" src="'+esc(item.image)+'" data-pack-cover="true" alt="" loading="'+loading+'" decoding="async" draggable="false">';
+    return '<span class="'+esc(cls)+' image-placeholder pack-cover-placeholder" role="img" aria-label="'+esc(t('packCoverUnavailable'))+'"><span aria-hidden="true">▤</span><small>'+esc(t('packCoverUnavailable'))+'</small></span>';
   }
   function expandFiltersWhenNeeded(){
     const panel=$('filters-panel');
@@ -86,12 +95,12 @@
     $('hero-main').innerHTML=t('heroMain');
     fillSelect('group-filter',[['',t('allGroups')],...D.groups.map(g=>[g.id,g.name+' ('+fmt(g.count)+')'])]);
     fillSelect('member-filter',[['',t('allPeople')],...persons.map(p=>[p.id,p.name+' ('+fmt(p.count)+')'])]);
-    fillSelect('pack-filter',[['',t('allPacks')],...D.packs.map(p=>[p.name,packOption(p)+' ('+fmt(p.count)+')'])]);
+    fillSelect('pack-filter',[['',t('allPacks')],...orderedPacks.map(p=>[p.name,packOption(p)+' ('+fmt(p.count)+')'])]);
     const rarities=[['',t('allRarities')]];
     for(const n of [5,4,3,2,1])if(cards.some(c=>c.rarity===n&&!c.hidden))rarities.push([String(n),'★'.repeat(n)]);
     if(cards.some(c=>c.kind==='promo'))rarities.push(['promo',t('promoOption')]);
     fillSelect('rarity-filter',rarities);
-    fillSelect('sort-order',[['rarity',t('sortRarity')],['pack',t('sortPack')],['member',t('sortMember')]]);
+    fillSelect('sort-order',[['release',t('sortRelease')],['rarity',t('sortRarity')],['pack',t('sortPack')],['member',t('sortMember')]]);
     fillSelect('page-size',[24,48,96].map(n=>[String(n),t('perPage',{n})]));
     const total=cards.length,packs=D.packs.length;
     for(const [id,n]of [['nav-total',total],['nav-groups',D.groups.length],['nav-members',persons.length],['nav-packs',packs],['stat-total',total],['stat-members',persons.length],['stat-packs',packs],['stat-groups',D.groups.length]])if($(id))$(id).textContent=fmt(n);
@@ -111,7 +120,7 @@
     if(next.pack&&!D.packs.some(p=>p.name===next.pack))next.pack='';
     if(next.group&&next.member&&!persons.find(p=>p.id===next.member)?.groups.includes(next.group))next.member='';
     if(next.group&&next.pack&&!cards.some(c=>c.pack===next.pack&&c.groups.includes(next.group)))next.pack='';
-    if(!['member','rarity','pack'].includes(next.sort))next.sort='rarity';
+    if(!['release','member','rarity','pack'].includes(next.sort))next.sort='release';
     if(!Array.from($('rarity-filter').options).some(o=>o.value===next.rarity))next.rarity='';
     return next;
   }
@@ -124,7 +133,7 @@
   function syncControls(){
     const availablePersons=state.group?persons.filter(p=>p.groups.includes(state.group)):persons;
     fillSelect('member-filter',[['',t('allPeople')],...availablePersons.map(p=>[p.id,p.name+' ('+fmt(state.group?cards.filter(c=>c.persons.includes(p.id)&&c.groups.includes(state.group)).length:p.count)+')'])]);
-    const availablePacks=state.group?D.packs.filter(p=>cards.some(c=>c.pack===p.name&&c.groups.includes(state.group))):D.packs;
+    const availablePacks=state.group?orderedPacks.filter(p=>cards.some(c=>c.pack===p.name&&c.groups.includes(state.group))):orderedPacks;
     fillSelect('pack-filter',[['',t('allPacks')],...availablePacks.map(p=>[p.name,p.name+' ('+fmt(state.group?cards.filter(c=>c.pack===p.name&&c.groups.includes(state.group)).length:p.count)+')'])]);
     for(const [key,id]of Object.entries(controlMap))$(id).value=String(state[key]);
     $('group-tabs').hidden=state.view==='groups'||state.view==='cards'||state.view==='favorites';
@@ -136,6 +145,7 @@
   function compare(a,b){
     const rating=c=>c.rarity||0;
     const byName=()=>nameCollator.compare(a.nameSort||a.title,b.nameSort||b.title)||collator.compare(a.title,b.title);
+    if(state.sort==='release')return releaseRank(a.pack)-releaseRank(b.pack)||collator.compare(a.pack,b.pack)||rating(b)-rating(a)||byName()||collator.compare(a.id,b.id);
     if(state.sort==='rarity')return rating(b)-rating(a)||collator.compare(a.pack,b.pack)||byName()||collator.compare(a.id,b.id);
     if(state.sort==='pack')return collator.compare(a.pack,b.pack)||rating(b)-rating(a)||byName()||collator.compare(a.id,b.id);
     return Number(a.kind==='promo')-Number(b.kind==='promo')||byName()||collator.compare(a.pack,b.pack)||rating(b)-rating(a)||collator.compare(a.id,b.id);
@@ -191,15 +201,15 @@
       const related=source.filter(c=>c.persons.includes(p.id));
       return {...p,value:p.id,count:related.length,related,indexType:type,...media('members',p.name,related)};
     }).filter(p=>p.count>0);
-    return D.packs.map(p=>{
+    return orderedPacks.map(p=>{
       const related=source.filter(c=>c.pack===p.name);
       return {...p,value:p.name,count:related.length,related,indexType:'pack',...media('packs',p.name,related)};
-    }).filter(p=>p.count>0).sort((a,b)=>collator.compare(a.name,b.name));
+    }).filter(p=>p.count>0);
   }
   function createIndex(){return categoryItems(primary[state.view],results);}
   function indexMarkup(item){
     return '<button class="index-item '+item.indexType+'-index" data-index-type="'+item.indexType+'" data-index-value="'+esc(item.value)+'" aria-label="'+esc(t('categoryImageAlt',{name:item.name}))+'">'+
-      '<span class="index-image-wrap">'+imageMarkup(item.image,'','index-art',item.fallback)+'</span>'+
+      '<span class="index-image-wrap">'+(item.indexType==='pack'?packMediaMarkup(item,'index-art'):imageMarkup(item.image,'','index-art',item.fallback))+'</span>'+
       '<span class="index-copy"><h3>'+esc(item.name)+'</h3><p>'+esc(t('categoryCardCount',{n:fmt(item.count)}))+'</p></span>'+
       '<span class="index-arrow" aria-hidden="true">›</span></button>';
   }
@@ -221,7 +231,7 @@
       const previous=railPositions[state.view]??0;
       const key=state.view+':'+selected;
       rail.innerHTML=items.map(item=>'<button class="rail-item '+type+(item.value===selected?' active':'')+'" type="button" data-category-type="'+type+'" data-category-value="'+esc(item.value)+'" aria-pressed="'+String(item.value===selected)+'">'+
-        imageMarkup(item.image,'','rail-image',item.fallback)+'<span>'+esc(item.name)+'</span></button>').join('');
+        (type==='pack'?packMediaMarkup(item,'rail-image'):imageMarkup(item.image,'','rail-image',item.fallback))+'<span>'+esc(item.name)+'</span></button>').join('');
       rail.scrollLeft=previous;
       if(currentCategory!==key){
         currentCategory=key;
@@ -241,7 +251,7 @@
     const stats=distribution.map(d=>'<span><i aria-hidden="true">'+('★'.repeat(d.r))+'</i><b>'+fmt(d.n)+'</b></span>');
     if(promo)stats.push('<span><i>PROMO</i><b>'+fmt(promo)+'</b></span>');
     summary.style.setProperty('--category-color',item.color);
-    summary.innerHTML='<div class="category-art">'+imageMarkup(item.banner,'','',item.fallback,'eager')+'</div><div class="category-copy">'+
+    summary.innerHTML='<div class="category-art">'+(type==='pack'?packMediaMarkup(item,'','eager'):imageMarkup(item.banner,'','',item.fallback,'eager'))+'</div><div class="category-copy">'+
       '<p class="category-eyebrow">'+esc(t({group:'groupDirectory',member:'memberDirectory',pack:'packDirectory'}[type]))+'</p><h2>'+esc(item.name)+'</h2>'+
       '<p>'+esc(t('categoryCardCount',{n:fmt(scoped.length)}))+'</p><div class="category-stats" aria-label="'+esc(t('rarityDistribution'))+'">'+stats.join('')+'</div>'+
       (type==='group'?'<div class="category-actions"><button type="button" data-scope-action="members">'+esc(t('groupMembersAction'))+' ›</button><button type="button" data-scope-action="packs">'+esc(t('groupPacksAction'))+' ›</button></div>':'')+'</div>';
@@ -365,6 +375,11 @@
   });
   document.addEventListener('error',event=>{
     const img=event.target;
+    if(img instanceof HTMLImageElement&&img.dataset.packCover){
+      const holder=document.createElement('span');holder.className=img.className+' image-placeholder pack-cover-placeholder';holder.setAttribute('role','img');holder.setAttribute('aria-label',t('packCoverUnavailable'));
+      const symbol=document.createElement('span');symbol.setAttribute('aria-hidden','true');symbol.textContent='▤';
+      const label=document.createElement('small');label.textContent=t('packCoverUnavailable');holder.append(symbol,label);img.replaceWith(holder);return;
+    }
     if(img instanceof HTMLImageElement&&img.dataset.fallback){const fallback=img.dataset.fallback;delete img.dataset.fallback;img.src=fallback;}
   },true);
   $('pagination').addEventListener('click',event=>{const button=event.target.closest('[data-page]');if(button&&!button.disabled){state.page=Number(button.dataset.page);render(true);}});

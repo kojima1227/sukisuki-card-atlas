@@ -1,6 +1,6 @@
 window.ATLAS_I18N = {
   "zh": {
-    "sortHelp": "默认按星级从高到低排列，同一星级内按卡包归组；也可按卡包，或按姓名读音五十音排序，同一姓名内按卡包归组。PROMO 无星级，星级排序时放在最后。",
+    "sortHelp": "默认按官网卡包的发行顺序排列，最新优先；同一卡包内按星级从高到低排列。也可按星级、卡包或姓名五十音排序。官方目录未列出的卡包放在最后；PROMO 无星级，在同一卡包内及星级排序时放在最后。",
     "docTitle": "SUKISUKI · 卡片图鉴",
     "archiveLabel": "卡片资料库",
     "specialLabel": "特别收录",
@@ -43,6 +43,9 @@ window.ATLAS_I18N = {
     "sortMember": "姓名五十音 · 卡包归组",
     "sortRarity": "星级高→低 · 卡包归组",
     "sortPack": "卡包 · 星级高→低",
+    "sortRelease": "发行顺序 · 最新优先",
+    "packCoverUnavailable": "暂无官方封面",
+    "releaseUnknown": "官方目录未列出",
     "pageSizeLabel": "每页数量",
     "perPage": "{n} 张 / 页",
     "activeFilters": "已选筛选",
@@ -173,7 +176,7 @@ window.ATLAS_I18N = {
     "packDirectoryAria": "卡包目录"
   },
   "zh-Hant": {
-    "sortHelp": "預設依星級由高至低排列，同一星級內依卡包歸組；也可依卡包，或依姓名讀音五十音排序，同一姓名內依卡包歸組。PROMO 無星級，星級排序時置於最後。",
+    "sortHelp": "預設依官網卡包的發行順序排列，最新優先；同一卡包內依星級由高至低排列。也可依星級、卡包或姓名五十音排序。官方目錄未列出的卡包放在最後；PROMO 無星級，在同一卡包內及星級排序時放在最後。",
     "docTitle": "SUKISUKI · 卡片圖鑑",
     "archiveLabel": "卡片資料庫",
     "specialLabel": "特別收錄",
@@ -216,6 +219,9 @@ window.ATLAS_I18N = {
     "sortMember": "姓名五十音 · 卡包歸組",
     "sortRarity": "星級高→低 · 卡包歸組",
     "sortPack": "卡包 · 星級高→低",
+    "sortRelease": "發行順序 · 最新優先",
+    "packCoverUnavailable": "暫無官方封面",
+    "releaseUnknown": "官方目錄未列出",
     "pageSizeLabel": "每頁數量",
     "perPage": "{n} 張 / 頁",
     "activeFilters": "已選篩選條件",
@@ -346,7 +352,7 @@ window.ATLAS_I18N = {
     "packDirectoryAria": "卡包目錄"
   },
   "ja": {
-    "sortHelp": "初期表示はレア度の高い順で、同じレア度のカードはパックごとにまとめます。パック順、または名前の読みの五十音順にも切り替えられ、同じ名前のカードはパックごとにまとまります。星のない PROMO はレア度順では最後に表示します。",
+    "sortHelp": "初期表示は公式サイトのパックのリリース順（新しい順）です。同じパック内ではレア度の高い順に並びます。レア度順・パック順・名前の五十音順にも切り替えられます。公式一覧にないパックは最後に表示します。星のない PROMO は、同じパック内およびレア度順では最後に並びます。",
     "docTitle": "SUKISUKI · カード図鑑",
     "archiveLabel": "カードライブラリ",
     "specialLabel": "スペシャル",
@@ -389,6 +395,9 @@ window.ATLAS_I18N = {
     "sortMember": "名前の五十音順 · パック別",
     "sortRarity": "レア度の高い順 · パック別",
     "sortPack": "パック別 · レア度の高い順",
+    "sortRelease": "リリース順・新しい順",
+    "packCoverUnavailable": "表紙未公開",
+    "releaseUnknown": "公式一覧に未掲載",
     "pageSizeLabel": "1ページの表示件数",
     "perPage": "{n} 枚 / ページ",
     "activeFilters": "選択中の条件",
@@ -519,7 +528,7 @@ window.ATLAS_I18N = {
     "packDirectoryAria": "パック一覧"
   },
   "en": {
-    "sortHelp": "The default is highest star rating first, grouped by pack within each rating. You can also sort by pack or by the Japanese kana reading of each name, keeping each name’s cards grouped by pack. Unrated PROMO cards appear last in star sorting.",
+    "sortHelp": "The default follows the official pack release order, newest first, with the highest star rating first within each pack. You can also sort by stars, pack or name in Japanese kana order. Packs missing from the official list appear last. Unrated PROMO cards appear last within each pack and in star sorting.",
     "docTitle": "SUKISUKI · Card Guide",
     "archiveLabel": "CARD LIBRARY",
     "specialLabel": "SPECIAL COLLECTIONS",
@@ -562,6 +571,9 @@ window.ATLAS_I18N = {
     "sortMember": "Name (kana) · Group by pack",
     "sortRarity": "Stars ↓ · Group by pack",
     "sortPack": "Pack · Stars ↓",
+    "sortRelease": "Release order · newest first",
+    "packCoverUnavailable": "Cover unavailable",
+    "releaseUnknown": "Not in the official list",
     "pageSizeLabel": "Cards per page",
     "perPage": "{n} / page",
     "activeFilters": "Active filters",
