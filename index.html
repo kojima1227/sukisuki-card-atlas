@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>SUKISUKI · カード図鑑</title>
-  <link rel="stylesheet" href="atlas.css?v=sort-kana-1">
+  <link rel="stylesheet" href="atlas.css?v=category-v2">
 </head>
-<body>
+<body data-view="cards" data-detail="false">
 <div class="app-shell">
   <aside class="sidebar" aria-label="图鉴导航" data-i18n-aria="sidebarNav">
     <a class="brand" href="#" id="brand-link"><span class="brand-symbol" aria-hidden="true">S<span>✦</span></span><span>SUKISUKI<small data-i18n="brandSubtitle">カードコレクション図鑑</small></span></a>
     <div class="sidebar-label" data-i18n="archiveLabel">カードライブラリ</div>
     <nav class="main-nav">
       <button class="nav-item active" data-view="cards"><span class="nav-icon" aria-hidden="true">▦</span><span data-i18n="viewCardsLabel">すべてのカード</span><span id="nav-total" class="nav-count">—</span></button>
+      <button class="nav-item" data-view="groups"><span class="nav-icon" aria-hidden="true">◉</span><span data-i18n="viewGroupsLabel">グループ</span><span id="nav-groups" class="nav-count">—</span></button>
       <button class="nav-item" data-view="members"><span class="nav-icon" aria-hidden="true">◎</span><span data-i18n="viewMembersLabel">メンバー一覧</span><span id="nav-members" class="nav-count">—</span></button>
       <button class="nav-item" data-view="packs"><span class="nav-icon" aria-hidden="true">▤</span><span data-i18n="viewPacksLabel">パック一覧</span><span id="nav-packs" class="nav-count">—</span></button>
     </nav>
@@ -25,7 +26,7 @@
   </aside>
 
   <main class="main-content">
-    <header class="topbar"><div class="breadcrumb"><span class="breadcrumb-root">SUKISUKI</span><span>/</span><span id="breadcrumb-view">すべてのカード</span></div><div class="topbar-end"><span id="library-count">図鑑を読み込み中</span><label class="language-field"><span class="visually-hidden" data-i18n="language">语言</span><select id="language-select" aria-label="语言 / 言語 / Language"><option value="ja" lang="ja" selected>日本語</option><option value="zh" lang="zh-CN">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="en" lang="en">English</option></select></label><button id="help-open" class="icon-button" aria-label="图鉴使用说明" data-i18n-aria="helpOpen">?</button></div></header>
+    <header class="topbar"><div class="breadcrumb"><span class="breadcrumb-root">SUKISUKI</span><span>/</span><span id="breadcrumb-view">すべてのカード</span></div><div class="topbar-end"><span id="library-count">図鑑を読み込み中</span><label class="language-field"><span class="visually-hidden" data-i18n="language">语言</span><select id="language-select" aria-label="语言 / 言語 / Language"><option value="ja" lang="ja" selected>日本語</option><option value="zh" lang="zh-CN">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="en" lang="en">English</option></select></label><button class="icon-button mobile-favorites" data-view="favorites" aria-label="お気に入り" data-i18n-aria="favoritesCompact">♡</button><button id="help-open" class="icon-button" aria-label="图鉴使用说明" data-i18n-aria="helpOpen">?</button></div></header>
     <section class="page-heading">
       <div><div class="eyebrow" data-i18n="eyebrow">好きな瞬間を、コレクションに</div><h1 id="page-title">ときめく一枚が、ここに<span>。</span></h1><p id="page-description">好きなメンバーから、あなただけのカードコレクションを開いてみよう。</p></div>
       <div class="hero-stamp" aria-hidden="true"><span data-i18n="heroTop">COLLECT</span><b id="hero-main">好きを<br>集めよう</b><span data-i18n="heroBottom">KEEP THE MOMENT</span></div>
@@ -39,8 +40,12 @@
     </section>
 
     <section class="browser-section" aria-label="卡片浏览" data-i18n-aria="browseAria">
-      <div class="section-topline"><div class="view-tabs" role="tablist" aria-label="浏览方式" data-i18n-aria="browseModeAria"><button id="tab-cards" data-view="cards" role="tab" aria-selected="true" class="view-tab active" data-i18n="tabCards">カード一覧</button><button id="tab-members" data-view="members" role="tab" aria-selected="false" class="view-tab" data-i18n="tabMembers">メンバーから</button><button id="tab-packs" data-view="packs" role="tab" aria-selected="false" class="view-tab" data-i18n="tabPacks">パックから</button></div><button id="reset-filters" class="text-button"><span data-i18n="reset">絞り込みを解除</span> <span aria-hidden="true">↻</span></button></div>
+      <div class="section-topline"><div id="view-tabs" class="view-tabs" role="tablist" aria-label="浏览方式" data-i18n-aria="browseModeAria"><button id="tab-cards" data-view="cards" role="tab" aria-selected="true" class="view-tab active" data-i18n="tabCards">すべて</button><button id="tab-groups" data-view="groups" role="tab" aria-selected="false" class="view-tab" data-i18n="tabGroups">グループ</button><button id="tab-members" data-view="members" role="tab" aria-selected="false" class="view-tab" data-i18n="tabMembers">メンバー</button><button id="tab-packs" data-view="packs" role="tab" aria-selected="false" class="view-tab" data-i18n="tabPacks">パック</button></div><button id="reset-filters" class="text-button"><span data-i18n="reset">絞り込みを解除</span> <span aria-hidden="true">↻</span></button></div>
+      <div id="directory-toolbar" class="directory-toolbar" hidden><button id="directory-back" type="button" data-i18n="backDirectory">一覧に戻る</button></div>
       <nav id="group-tabs" class="group-tabs" aria-label="グループ" data-i18n-aria="groupFilterAria"></nav>
+      <div id="category-rail" class="category-rail" aria-label="分類を選択" data-i18n-aria="categoryNavAria" hidden></div>
+      <section id="category-summary" class="category-summary" hidden></section>
+      <details id="filters-panel" class="filters-panel"><summary><span data-i18n="filterToggle">検索・絞り込み</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg></summary>
       <form id="filters" class="filter-toolbar" autocomplete="off" role="search">
         <label class="search-field"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="メンバー名・パック名を検索" aria-label="メンバー名・パック名を検索" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchAria"></label>
         <label class="select-field group-select"><span data-i18n="groupLabel">グループ</span><select id="group-filter" aria-label="グループ" data-i18n-aria="groupFilterAria"><option value="">すべてのグループ</option></select></label>
@@ -49,6 +54,7 @@
         <label class="select-field rarity-select"><span data-i18n="rarityLabel">レア度</span><select id="rarity-filter" aria-label="按星级筛选" data-i18n-aria="rarityLabel"><option value="">全レアリティ</option></select></label>
         
       </form>
+      </details>
       <div id="active-filters" class="active-filters" aria-label="已选筛选" data-i18n-aria="activeFilters" hidden></div>
       <div class="results-toolbar"><div id="result-count" role="status" aria-live="polite">図鑑を読み込み中…</div><div class="result-options"><label><span class="visually-hidden" data-i18n="sortLabel">排序</span><select id="sort-order" aria-label="排序" data-i18n-aria="sortLabel"><option value="rarity" selected>レア度の高い順 · パック別</option><option value="pack">パック別 · レア度の高い順</option><option value="member">名前の五十音順 · パック別</option></select></label><label><span class="visually-hidden" data-i18n="pageSizeLabel">每页数量</span><select id="page-size" aria-label="每页数量" data-i18n-aria="pageSizeLabel"><option value="24">24 枚 / ページ</option><option value="48">48 枚 / ページ</option><option value="96">96 枚 / ページ</option></select></label></div></div>
       <div id="card-grid" class="card-grid" aria-label="卡片列表" data-i18n-aria="cardList"></div>
@@ -60,6 +66,13 @@
   </main>
 </div>
 
+<nav id="mobile-nav" class="mobile-nav" aria-label="分類を選択" data-i18n-aria="categoryNavAria">
+  <button type="button" data-view="cards" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="mobileCards">すべて</span></button>
+  <button type="button" data-view="groups"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6.5 21v-2a5.5 5.5 0 0 1 11 0v2M5 5a3 3 0 0 0 0 6M19 5a3 3 0 0 1 0 6M3 19v-2a4 4 0 0 1 3-3.9M21 19v-2a4 4 0 0 0-3-3.9"/></svg><span data-i18n="mobileGroups">グループ</span></button>
+  <button type="button" data-view="members"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg><span data-i18n="mobileMembers">メンバー</span></button>
+  <button type="button" data-view="packs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5 17 2v18L4 22zM8 7l5-1M8 11l5-1M20 5v16"/></svg><span data-i18n="mobilePacks">パック</span></button>
+</nav>
+
 <dialog id="card-dialog" class="card-dialog" aria-labelledby="detail-title">
   <button class="dialog-close icon-button" id="detail-close" aria-label="关闭大图" data-i18n-aria="closePreview">×</button>
   <div class="detail-layout"><div class="detail-image-area"><button id="detail-prev" class="detail-arrow" aria-label="上一张卡片" data-i18n-aria="prevCard">‹</button><img id="detail-image" alt="" draggable="false"><button id="detail-next" class="detail-arrow next" aria-label="下一张卡片" data-i18n-aria="nextCard">›</button></div><div class="detail-info"><div class="eyebrow" data-i18n="detailEyebrow">カード詳細</div><div id="detail-version" class="detail-version"></div><h2 id="detail-title"></h2><div id="detail-stars" class="detail-stars"></div><dl><dt data-i18n="detailPack">パック名</dt><dd id="detail-pack"></dd><dt data-i18n="detailVersion">バージョン</dt><dd id="detail-note"></dd></dl><div id="detail-warning" class="detail-warning" hidden></div><div class="detail-actions"><button id="detail-favorite" class="primary-button">♡ お気に入りに追加</button></div><p class="preview-note" data-i18n="previewNote">圧縮プレビューです。高解像度の原画像は提供していません。</p><p id="detail-position" class="detail-position"></p><p class="keyboard-tip" data-i18n="keyboardTip">← → カードを切り替え · Esc で閉じる</p></div></div>
@@ -68,8 +81,9 @@
 <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"><button id="help-close" class="dialog-close icon-button" aria-label="关闭说明" data-i18n-aria="helpClose">×</button><div class="eyebrow" data-i18n="helpEyebrow">この図鑑について</div><h2 id="help-title" data-i18n="helpTitle">図鑑の使い方</h2><p data-i18n="helpP1">グループ・メンバー・パック・レア度を組み合わせて絞り込めます。ページを切り替え、カードを選ぶとプレビューを確認できます。</p><p data-i18n="helpP2">“お気に入り”只保存在当前浏览器中。双人卡会同时出现在两位人物的筛选结果中。</p><p data-i18n="helpP3">プロモーション・記念カードは PROMO に分類され、星によるレア度は付いていません。</p><p data-i18n="helpP4">SAMPLE 透かし入りの圧縮プレビューのみを掲載しています。高解像度の原画像やそのURLは含まれません。</p><p data-i18n="sortHelp">初期表示はレア度の高い順で、同じレア度のカードはパックごとにまとめます。名前は読みの五十音順でも並べ替えられます。</p><p data-i18n="sourceNamesNote"></p><div class="help-foot" id="data-note"></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <noscript>请启用 JavaScript / JavaScript を有効にしてください / Please enable JavaScript.</noscript>
-<script src="data.js?v=sort-kana-1"></script>
-<script src="i18n.js?v=sort-kana-1"></script>
-<script src="atlas.js?v=sort-kana-1"></script>
+<script src="data.js?v=category-v2"></script>
+<script src="catalogue.js?v=category-v2"></script>
+<script src="i18n.js?v=category-v2"></script>
+<script src="atlas.js?v=category-v2"></script>
 </body>
 </html>

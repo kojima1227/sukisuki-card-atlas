@@ -1,13 +1,17 @@
-# SUKISUKI カード図鑑
+# SUKISUKIトレカ for KAWAII LAB. カード図鑑
+
+**[図鑑を開く / 打开图鉴 / 開啟圖鑑 / Open the atlas](https://kojima1227.github.io/sukisuki-card-atlas/)**
 
 [日本語](#日本語) · [简体中文](#简体中文) · [繁體中文](#繁體中文) · [English](#english)
 
 ## 日本語
 
-公開された図鑑の URL をブラウザーで開いてください。ダウンロードやインストールは不要です。
+上のリンクからすぐに使えます。インストールは不要です。
+
+- **探す**：「すべて」「グループ」「メンバー」「パック」から選択。グループのロゴ・メンバーの顔写真・パックの表紙を押すと、そのカードを表示します。上部の横並びの画像で切り替え、「一覧に戻る」で選び直せます。
 
 - **言語**：右上で日本語・简体中文・繁體中文・English を選択。初期表示は日本語です。メンバー名・パック名は原文のままです。
-- **絞り込み**：グループ・メンバー・パック・レア度を組み合わせて指定。検索欄では名前やパック名を検索できます。「絞り込みを解除」で全件に戻ります。
+- **絞り込み**：「検索・絞り込み」を開くと、名前・パック名の検索、グループ・メンバー・パック・レア度の指定ができます。
 - **並び順**：下表の3種類から選べます。
 
 | 並び順 | 表示順 |
@@ -22,10 +26,12 @@
 
 ## 简体中文
 
-在浏览器中打开图鉴网址即可，无需下载或安装。
+点击上方链接即可使用，无需安装。
+
+- **查找**：选择“全部、团体、成员、卡包”，点击团体标志、成员头像或卡包封面查看卡片。顶部横向图片栏可切换对象，“返回目录”可重新选择。
 
 - **语言**：右上角可选日语、简体中文、繁體中文和英文，默认日语。成员姓名、卡包名称保留原文。
-- **筛选**：团体、成员、卡包、星级可组合使用，也可搜索姓名或卡包名称。点击“重置筛选”恢复全部卡片。
+- **筛选**：展开“搜索与筛选”，可搜索姓名或卡包名称，也可组合团体、成员、卡包和星级条件。
 - **排序**：提供以下三种方式。
 
 | 排序方式 | 排列规则 |
@@ -40,10 +46,12 @@
 
 ## 繁體中文
 
-在瀏覽器中開啟圖鑑網址即可，無須下載或安裝。
+點選上方連結即可使用，無須安裝。
+
+- **尋找**：選擇「全部、團體、成員、卡包」，點選團體標誌、成員頭像或卡包封面查看卡片。頂部橫向圖片列可切換對象，「返回目錄」可重新選擇。
 
 - **語言**：右上角可選日語、简体中文、繁體中文和英文，預設日語。成員姓名、卡包名稱保留原文。
-- **篩選**：團體、成員、卡包、星級可組合使用，也可搜尋姓名或卡包名稱。點選「重設篩選」恢復全部卡片。
+- **篩選**：展開「搜尋與篩選」，可搜尋姓名或卡包名稱，也可組合團體、成員、卡包和星級條件。
 - **排序**：提供以下三種方式。
 
 | 排序方式 | 排列規則 |
@@ -58,10 +66,12 @@
 
 ## English
 
-Open the published guide URL in your browser. No download or installation is needed.
+Open the link above to use the atlas. No installation is needed.
+
+- **Browse**: Choose All, Groups, Members or Packs. Select a group logo, member portrait or pack cover to see its cards. Use the image strip to switch, or “Back to directory” to choose again.
 
 - **Language**: Choose Japanese, Simplified Chinese, Traditional Chinese or English at the top right. Japanese is the default. Member and pack names keep their original spelling.
-- **Filters**: Combine group, member, pack and star filters, or search by member or pack name. Select “Reset filters” to show all cards.
+- **Filters**: Expand “Search & filters” to search member or pack names, or combine group, member, pack and star filters.
 - **Sorting**: Choose one of the following orders.
 
 | Sort | Order |

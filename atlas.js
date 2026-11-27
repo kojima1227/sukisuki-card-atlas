@@ -25,6 +25,7 @@
   const th=(key,params={})=>t(key,Object.fromEntries(Object.entries(params).map(([key,value])=>[key,esc(value)])));
   const packName=c=>c.pack;
   const packOption=p=>p.name;
+  const catalogue=window.ATLAS_CATALOGUE||{groups:{},members:{},packs:{}};
   let favorites;
   try {favorites = new Set(JSON.parse(safeStore.get('sukisuki-atlas-favorites') || '[]').filter(id => byId.has(id)));}
   catch {favorites = new Set();}
@@ -38,10 +39,42 @@
   const controlMap = {q:'search',group:'group-filter',member:'member-filter',pack:'pack-filter',rarity:'rarity-filter',sort:'sort-order',size:'page-size'};
   const views = {
     cards:{label:'全部卡片',title:'每一份心动，都在这里',description:'从喜欢的人开始，翻开属于你的卡片收藏。'},
+    groups:{label:'团体',title:'从喜欢的团体开始',description:'选择团体，浏览成员与卡片。'},
     members:{label:'人物索引',title:'从喜欢的人开始',description:'选择一位人物，浏览所有相关卡片；双人卡也会一同收录。'},
     packs:{label:'卡包索引',title:'一包一段，珍藏时光',description:'从卡包出发，重温舞台、纪念日与那些特别的相遇。'},
     favorites:{label:'我的心选',title:'把最喜欢的，留在这里',description:'点击卡片上的爱心，把喜欢的瞬间放进你的心选。'}
   };
+  const primary={groups:'group',members:'member',packs:'pack'};
+  const viewMemory={};
+  const directoryMemory={};
+  const railPositions={};
+  let currentCategory='';
+  const categoryCards=()=>cards.filter(c=>(!state.group||c.groups.includes(state.group))&&
+    (!state.member||c.persons.includes(state.member))&&(!state.pack||c.pack===state.pack));
+  const inDirectory=()=>!!primary[state.view]&&!state[primary[state.view]];
+  function media(type,name,related=[]){
+    const entry=catalogue[type]?.[name]||{};
+    const cover=related.find(c=>c.persons.length===1)||related[0];
+    const image=entry.image||cover?.thumb||'';
+    const banner=entry.banner||image;
+    const color=/^#[\da-f]{6}$/i.test(entry.color||'')?entry.color:'#f0eafb';
+    return {image,banner,color,fallback:cover?.thumb||'',official:!!entry.image};
+  }
+  function imageMarkup(src,alt,cls='',fallback='',loading='lazy'){
+    if(!src)return '<span class="'+esc(cls)+' image-placeholder" aria-hidden="true">✦</span>';
+    return '<img class="'+esc(cls)+'" src="'+esc(src)+'"'+(fallback&&fallback!==src?' data-fallback="'+esc(fallback)+'"':'')+
+      ' alt="'+esc(alt)+'" loading="'+loading+'" decoding="async" draggable="false">';
+  }
+  function expandFiltersWhenNeeded(){
+    const panel=$('filters-panel');
+    if(panel&&(state.q||state.rarity||(state.view==='cards'&&(state.group||state.member||state.pack))))panel.open=true;
+  }
+  function transition(next,{remember=true,scroll=true}={}){
+    if(remember)viewMemory[state.view]={...state,scroll:window.scrollY};
+    state={...state,...next};
+    saveHash(true);
+    render(scroll);
+  }
 
   function option(select,value,label){const el=document.createElement('option');el.value=value;el.textContent=label;select.append(el);}
   function fillSelect(id,items){const select=$(id);select.replaceChildren();for(const [value,label]of items)option(select,value,label);}
@@ -61,7 +94,7 @@
     fillSelect('sort-order',[['rarity',t('sortRarity')],['pack',t('sortPack')],['member',t('sortMember')]]);
     fillSelect('page-size',[24,48,96].map(n=>[String(n),t('perPage',{n})]));
     const total=cards.length,packs=D.packs.length;
-    for(const [id,n]of [['nav-total',total],['nav-members',persons.length],['nav-packs',packs],['stat-total',total],['stat-members',persons.length],['stat-packs',packs],['stat-groups',D.groups.length]])$(id).textContent=fmt(n);
+    for(const [id,n]of [['nav-total',total],['nav-groups',D.groups.length],['nav-members',persons.length],['nav-packs',packs],['stat-total',total],['stat-members',persons.length],['stat-packs',packs],['stat-groups',D.groups.length]])if($(id))$(id).textContent=fmt(n);
     $('library-count').textContent=t('libraryCount',{n:fmt(total)});$('updated-at').textContent=t('updated',{updated:D.updated});$('data-note').textContent=t('dataNote',{n:fmt(total)});
   }
 
@@ -82,11 +115,11 @@
     if(!Array.from($('rarity-filter').options).some(o=>o.value===next.rarity))next.rarity='';
     return next;
   }
-  function saveHash(){
+  function saveHash(push=false){
     const params=new URLSearchParams();if(language!=='ja')params.set('lang',language);
     for(const key of Object.keys(defaults))if(state[key]!==defaults[key])params.set(key,String(state[key]));
     const next=location.pathname+location.search+(params.size?'#'+params.toString():'');
-    try{history.replaceState(null,'',next);}catch{/* File viewer may disable history. */}
+    try{if(next!==location.pathname+location.search+location.hash)history[push?'pushState':'replaceState'](null,'',next);}catch{/* File viewer may disable history. */}
   }
   function syncControls(){
     const availablePersons=state.group?persons.filter(p=>p.groups.includes(state.group)):persons;
@@ -94,7 +127,11 @@
     const availablePacks=state.group?D.packs.filter(p=>cards.some(c=>c.pack===p.name&&c.groups.includes(state.group))):D.packs;
     fillSelect('pack-filter',[['',t('allPacks')],...availablePacks.map(p=>[p.name,p.name+' ('+fmt(state.group?cards.filter(c=>c.pack===p.name&&c.groups.includes(state.group)).length:p.count)+')'])]);
     for(const [key,id]of Object.entries(controlMap))$(id).value=String(state[key]);
+    $('group-tabs').hidden=state.view==='groups'||state.view==='cards'||state.view==='favorites';
     $('group-tabs').innerHTML=[{id:'',name:t('allGroups'),count:cards.length},...D.groups].map(g=>'<button class="group-tab'+(state.group===g.id?' active':'')+'" type="button" data-group="'+esc(g.id)+'" aria-pressed="'+String(state.group===g.id)+'">'+esc(g.name)+'<span>'+fmt(g.count)+'</span></button>').join('');
+    const activeFilters=[state.q,state.rarity,(!primary[state.view]||primary[state.view]!=='group')&&state.group,(!primary[state.view]||primary[state.view]!=='member')&&state.member,(!primary[state.view]||primary[state.view]!=='pack')&&state.pack].filter(Boolean).length;
+    const filterLabel=$('filters-panel')?.querySelector('summary span');
+    if(filterLabel)filterLabel.textContent=activeFilters?t('filterActive',{n:fmt(activeFilters)}):t('filterToggle');
   }
   function compare(a,b){
     const rating=c=>c.rarity||0;
@@ -145,18 +182,86 @@
     '<div class="card-caption"><div class="card-title-row"><h2 class="card-title">'+esc(c.title)+'</h2><span class="card-stars'+(!c.rarity?' unrated':'')+'">'+esc(stars(c))+'</span></div>'+
     '<p class="card-pack" title="'+esc(packName(c))+'">'+esc(packName(c))+'</p></div></article>';}
 
-  function createIndex(){
-    if(state.view==='members')return persons.map(p=>{
-      const related=results.filter(c=>c.persons.includes(p.id));
-      return {...p,count:related.length,cover:related.find(c=>c.persons.length===1)||related[0],indexType:'member'};
-    }).filter(p=>p.count>0).sort((a,b)=>nameCollator.compare(a.reading||a.name,b.reading||b.name)||collator.compare(a.name,b.name));
+  function categoryItems(type,source=cards){
+    if(type==='group')return D.groups.map(g=>{
+      const related=source.filter(c=>c.groups.includes(g.id));
+      return {...g,value:g.id,count:related.length,related,indexType:type,...media('groups',g.name,related)};
+    }).filter(g=>g.count>0);
+    if(type==='member')return persons.map(p=>{
+      const related=source.filter(c=>c.persons.includes(p.id));
+      return {...p,value:p.id,count:related.length,related,indexType:type,...media('members',p.name,related)};
+    }).filter(p=>p.count>0);
     return D.packs.map(p=>{
-      const related=results.filter(c=>c.pack===p.name);
-      return {...p,count:related.length,cover:related.find(c=>c.rarity===5)||related[0],indexType:'pack'};
-    }).filter(p=>p.count>0).sort((a,b)=>Number(a.pending)-Number(b.pending)||collator.compare(a.name,b.name));
+      const related=source.filter(c=>c.pack===p.name);
+      return {...p,value:p.name,count:related.length,related,indexType:'pack',...media('packs',p.name,related)};
+    }).filter(p=>p.count>0).sort((a,b)=>collator.compare(a.name,b.name));
   }
-  function indexMarkup(item){return '<button class="index-item'+(item.indexType==='pack'?' pack-index':'')+'" data-index-type="'+item.indexType+'" data-index-value="'+esc(item.indexType==='member'?item.id:item.name)+'">'+
-    '<img class="index-avatar" src="'+esc(item.cover.thumb)+'" alt="" loading="lazy" draggable="false"><span class="index-copy"><h3>'+esc(item.indexType==='pack'?packOption(item):item.name)+'</h3><p>'+esc(t('indexCards',{n:fmt(item.count)}))+(item.pending?' · '+esc(t('pendingShort')):'')+'</p></span><span class="index-arrow" aria-hidden="true">›</span></button>';}
+  function createIndex(){return categoryItems(primary[state.view],results);}
+  function indexMarkup(item){
+    return '<button class="index-item '+item.indexType+'-index" data-index-type="'+item.indexType+'" data-index-value="'+esc(item.value)+'" aria-label="'+esc(t('categoryImageAlt',{name:item.name}))+'">'+
+      '<span class="index-image-wrap">'+imageMarkup(item.image,'','index-art',item.fallback)+'</span>'+
+      '<span class="index-copy"><h3>'+esc(item.name)+'</h3><p>'+esc(t('categoryCardCount',{n:fmt(item.count)}))+'</p></span>'+
+      '<span class="index-arrow" aria-hidden="true">›</span></button>';
+  }
+  function renderCategory(){
+    const rail=$('category-rail'),summary=$('category-summary'),directory=$('directory-toolbar');
+    if(!rail||!summary)return;
+    const type=primary[state.view],selected=type&&state[type];
+    document.querySelectorAll('.filter-toolbar .select-field').forEach(label=>{
+      const select=label.querySelector('select');
+      label.hidden=!!selected&&!!select&&(({group:'group-filter',member:'member-filter',pack:'pack-filter'}[type])===select.id);
+    });
+    document.body.dataset.view=state.view;document.body.dataset.detail=String(!!selected);
+    if(directory)directory.hidden=!selected;
+    const back=$('directory-back');if(back)back.textContent='‹ '+t('backDirectory');
+    const base=cards.filter(c=>(type==='group'||!state.group||c.groups.includes(state.group)));
+    const items=type?categoryItems(type,base):[];
+    rail.hidden=!selected;
+    if(selected){
+      const previous=railPositions[state.view]??0;
+      const key=state.view+':'+selected;
+      rail.innerHTML=items.map(item=>'<button class="rail-item '+type+(item.value===selected?' active':'')+'" type="button" data-category-type="'+type+'" data-category-value="'+esc(item.value)+'" aria-pressed="'+String(item.value===selected)+'">'+
+        imageMarkup(item.image,'','rail-image',item.fallback)+'<span>'+esc(item.name)+'</span></button>').join('');
+      rail.scrollLeft=previous;
+      if(currentCategory!==key){
+        currentCategory=key;
+        requestAnimationFrame(()=>{
+          const active=rail.querySelector('.active');
+          if(active)rail.scrollLeft=Math.max(0,active.offsetLeft-rail.offsetLeft-rail.clientWidth/2+active.clientWidth/2);
+        });
+      }
+    }else{rail.replaceChildren();currentCategory='';}
+    summary.hidden=!selected;
+    if(!selected){summary.replaceChildren();return;}
+    const item=items.find(c=>c.value===selected);
+    if(!item){summary.hidden=true;return;}
+    const scoped=item.related;
+    const distribution=[5,4,3,2,1].map(r=>({r,n:scoped.filter(c=>c.rarity===r).length})).filter(d=>d.n);
+    const promo=scoped.filter(c=>c.kind==='promo').length;
+    const stats=distribution.map(d=>'<span><i aria-hidden="true">'+('★'.repeat(d.r))+'</i><b>'+fmt(d.n)+'</b></span>');
+    if(promo)stats.push('<span><i>PROMO</i><b>'+fmt(promo)+'</b></span>');
+    summary.style.setProperty('--category-color',item.color);
+    summary.innerHTML='<div class="category-art">'+imageMarkup(item.banner,'','',item.fallback,'eager')+'</div><div class="category-copy">'+
+      '<p class="category-eyebrow">'+esc(t({group:'groupDirectory',member:'memberDirectory',pack:'packDirectory'}[type]))+'</p><h2>'+esc(item.name)+'</h2>'+
+      '<p>'+esc(t('categoryCardCount',{n:fmt(scoped.length)}))+'</p><div class="category-stats" aria-label="'+esc(t('rarityDistribution'))+'">'+stats.join('')+'</div>'+
+      (type==='group'?'<div class="category-actions"><button type="button" data-scope-action="members">'+esc(t('groupMembersAction'))+' ›</button><button type="button" data-scope-action="packs">'+esc(t('groupPacksAction'))+' ›</button></div>':'')+'</div>';
+  }
+  function openCategory(type,value){
+    if(!['group','member','pack'].includes(type))return;
+    if(inDirectory())directoryMemory[state.view]={...state,scroll:window.scrollY};
+    const next={...state,[type]:value,page:1};
+    if(type==='group'){next.member='';next.pack='';}
+    if(type==='member')next.pack='';
+    transition(next);
+  }
+  function backDirectory(){
+    const type=primary[state.view];if(!type)return;
+    const remembered=directoryMemory[state.view];
+    if(remembered){
+      state={...defaults,...remembered};delete state.scroll;saveHash(true);render();
+      window.scrollTo({top:remembered.scroll||0,behavior:'instant'});
+    }else transition({[type]:'',...(type==='group'?{member:'',pack:''}:{}),page:1});
+  }
   function renderChips(){
     const chips=[];
     if(state.q)chips.push(['q',t('searchChip',{label:state.q})]);
@@ -181,27 +286,43 @@
     $('pagination').innerHTML=button('‹',state.page-1,state.page===1)+pageNumbers(state.page,pages).map(n=>n==='…'?'<span class="page-ellipsis" aria-hidden="true">…</span>':button(n,n,false,n===state.page)).join('')+button('›',state.page+1,state.page===pages)+'<label class="page-label">'+esc(t('pageSummary',{pages:fmt(pages)}))+' · '+esc(t('pageJump'))+' <input id="page-jump" type="number" min="1" max="'+pages+'" value="'+state.page+'" aria-label="'+esc(t('pageJump'))+'">'+esc(t('pageSuffix'))+'</label>';
   }
   function render(scroll=false){
-    const key='view'+({cards:'Cards',members:'Members',packs:'Packs',favorites:'Favorites'}[state.view]);const view={label:t(key+'Label'),title:t(key+'Title'),description:t(key+'Description')};
+    const key='view'+({cards:'Cards',groups:'Groups',members:'Members',packs:'Packs',favorites:'Favorites'}[state.view]);const view={label:t(key+'Label'),title:t(key+'Title'),description:t(key+'Description')};
     $('breadcrumb-view').textContent=view.label;
     $('page-title').textContent=view.title;if(language!=='en')$('page-title').append(Object.assign(document.createElement('span'),{textContent:'。'}));
     $('page-description').textContent=view.description;
-    document.querySelectorAll('[data-view]').forEach(button=>{const active=button.dataset.view===state.view;button.classList.toggle('active',active);if(button.getAttribute('role')==='tab')button.setAttribute('aria-selected',String(active));});
-    syncControls();renderChips();results=filtered();listing=results;
-    const isIndex=state.view==='members'||state.view==='packs';
+    document.querySelectorAll('button[data-view]').forEach(button=>{const active=button.dataset.view===state.view;button.classList.toggle('active',active);if(button.getAttribute('role')==='tab')button.setAttribute('aria-selected',String(active));else button.setAttribute('aria-current',active?'page':'false');});
+    syncControls();renderChips();results=filtered();listing=results;renderCategory();expandFiltersWhenNeeded();
+    const isIndex=inDirectory();
     const items=isIndex?createIndex():results;
     const pages=Math.max(1,Math.ceil(items.length/state.size));state.page=Math.min(state.page,pages);
     const start=(state.page-1)*state.size;const visible=items.slice(start,start+state.size);
     $('card-grid').hidden=isIndex;$('index-grid').hidden=!isIndex;
     $('card-grid').innerHTML=isIndex?'':visible.map(cardMarkup).join('');
     $('index-grid').innerHTML=isIndex?visible.map(indexMarkup).join(''):'';
-    $('result-count').innerHTML=th(isIndex?(state.view==='members'?'resultsPeople':'resultsPacks'):'resultsCards',{n:fmt(items.length),start:fmt(items.length?start+1:0),end:fmt(Math.min(start+state.size,items.length)),total:fmt(items.length)})+(isIndex?' · '+esc(t('relatedCards',{n:fmt(results.length)})):'');
+    $('index-grid').dataset.type=primary[state.view]||'';
+    $('result-count').innerHTML=th(isIndex?({groups:'resultsGroups',members:'resultsPeople',packs:'resultsPacks'}[state.view]):'resultsCards',{n:fmt(items.length),start:fmt(items.length?start+1:0),end:fmt(Math.min(start+state.size,items.length)),total:fmt(items.length)})+(isIndex?' · '+esc(t('relatedCards',{n:fmt(results.length)})):'');
     $('empty-state').hidden=items.length!==0;
     $('empty-message').textContent=t(state.view==='favorites'&&!favorites.size?'emptyFavorites':'emptyMessage');
     renderPagination(items.length);updateFavoriteButtons();saveHash();
-    if(scroll)document.querySelector('.browser-section').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    if(scroll){
+      const target=primary[state.view]&&state[primary[state.view]]?$('directory-toolbar'):isIndex?$('group-tabs').hidden?$('filters-panel'):$('group-tabs'):$('result-count');
+      (target||document.querySelector('.browser-section')).scrollIntoView({behavior:'instant',block:'start'});
+    }
   }
-  function changeView(view){state.view=view;state.page=1;render();}
-  function reset(){state={...defaults,size:state.size};syncControls();render();}
+  function changeView(view){
+    if(!views[view]||view===state.view)return;
+    viewMemory[state.view]={...state,scroll:window.scrollY};
+    const remembered=viewMemory[view];
+    state=remembered?{...defaults,...remembered}:{...defaults,view,size:state.size,sort:state.sort};
+    delete state.scroll;saveHash(true);render();
+    if(remembered)window.scrollTo({top:remembered.scroll||0,behavior:'instant'});
+    else window.scrollTo({top:0,behavior:'instant'});
+  }
+  function reset(){
+    const view=state.view;
+    state={...defaults,view,size:state.size,sort:state.sort};
+    syncControls();render();
+  }
   function updateDetailFavorite(c){const selected=favorites.has(c.id);$('detail-favorite').textContent=(selected?'♥ ':'♡ ')+t(selected?'favoriteSaved':'favoriteAdd');$('detail-favorite').setAttribute('aria-pressed',String(selected));}
   function showDetail(id){
     detailIndex=listing.findIndex(c=>c.id===id);if(detailIndex<0)return;
@@ -221,8 +342,8 @@
     if(!$('card-dialog').open){returnFocus=document.activeElement;$('card-dialog').showModal();}
   }
   function closeDetail(){$('card-dialog').close();if(returnFocus?.isConnected)returnFocus.focus();}
-  document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>changeView(button.dataset.view)));
-  $('brand-link').addEventListener('click',event=>{event.preventDefault();reset();});
+  document.querySelectorAll('button[data-view]').forEach(button=>button.addEventListener('click',()=>changeView(button.dataset.view)));
+  $('brand-link').addEventListener('click',event=>{event.preventDefault();state={...defaults,size:state.size};render();});
   $('filters').addEventListener('submit',event=>event.preventDefault());
   for(const [key,id]of Object.entries(controlMap)){
     if(key==='q')continue;
@@ -231,9 +352,21 @@
   let searchTimer;
   $('search').addEventListener('input',()=>{state.q=$('search').value;state.page=1;clearTimeout(searchTimer);searchTimer=setTimeout(()=>render(),150);});
   $('reset-filters').addEventListener('click',reset);$('empty-reset').addEventListener('click',reset);
-  $('active-filters').addEventListener('click',event=>{const button=event.target.closest('[data-clear]');if(button){state[button.dataset.clear]='';state.page=1;render();}});
+  $('active-filters').addEventListener('click',event=>{const button=event.target.closest('[data-clear]');if(button){if(primary[state.view]===button.dataset.clear){backDirectory();return;}state[button.dataset.clear]='';state.page=1;render();}});
   $('card-grid').addEventListener('click',event=>{const favorite=event.target.closest('[data-favorite]');if(favorite){toggleFavorite(favorite.dataset.favorite);return;}const open=event.target.closest('[data-open]');if(open)showDetail(open.dataset.open);});
-  $('index-grid').addEventListener('click',event=>{const button=event.target.closest('[data-index-type]');if(!button)return;state[button.dataset.indexType==='member'?'member':'pack']=button.dataset.indexValue;state.view='cards';state.page=1;render(true);});
+  $('index-grid').addEventListener('click',event=>{const button=event.target.closest('[data-index-type]');if(button)openCategory(button.dataset.indexType,button.dataset.indexValue);});
+  $('category-rail')?.addEventListener('click',event=>{const button=event.target.closest('[data-category-type]');if(button)openCategory(button.dataset.categoryType,button.dataset.categoryValue);});
+  $('category-rail')?.addEventListener('scroll',()=>{railPositions[state.view]=$('category-rail').scrollLeft;},{passive:true});
+  $('directory-back')?.addEventListener('click',backDirectory);
+  $('category-summary')?.addEventListener('click',event=>{
+    const button=event.target.closest('[data-scope-action]');if(!button)return;
+    const view=button.dataset.scopeAction;
+    transition({view,group:state.group,member:'',pack:'',page:1,q:'',rarity:''});
+  });
+  document.addEventListener('error',event=>{
+    const img=event.target;
+    if(img instanceof HTMLImageElement&&img.dataset.fallback){const fallback=img.dataset.fallback;delete img.dataset.fallback;img.src=fallback;}
+  },true);
   $('pagination').addEventListener('click',event=>{const button=event.target.closest('[data-page]');if(button&&!button.disabled){state.page=Number(button.dataset.page);render(true);}});
   $('pagination').addEventListener('change',event=>{if(event.target.id==='page-jump'){const page=Number(event.target.value);if(Number.isInteger(page)&&page>0){state.page=page;render(true);}}});
   $('pagination').addEventListener('keydown',event=>{if(event.target.id==='page-jump'&&event.key==='Enter'){event.preventDefault();event.target.dispatchEvent(new Event('change',{bubbles:true}));}});
@@ -258,6 +391,8 @@
     language=next;safeStore.set('sukisuki-atlas-language-v2',next);applyLanguage();render();if(openId)showDetail(openId);
   }
   $('language-select').addEventListener('change',()=>setLanguage($('language-select').value));
-  addEventListener('hashchange',()=>{const lang=new URLSearchParams(location.hash.slice(1)).get('lang');if(supported(lang)){language=lang;safeStore.set('sukisuki-atlas-language-v2',lang);applyLanguage();}state=readHash();render();});
+  function navigateHistory(){const lang=new URLSearchParams(location.hash.slice(1)).get('lang');if(supported(lang)){language=lang;safeStore.set('sukisuki-atlas-language-v2',lang);applyLanguage();}state=readHash();render();}
+  addEventListener('hashchange',navigateHistory);
+  addEventListener('popstate',navigateHistory);
   applyLanguage();state=readHash();render();
 })();
