@@ -2,10 +2,17 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fff9fc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SUKISUKI図鑑">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>SUKISUKI · カード図鑑</title>
-  <link rel="stylesheet" href="atlas.css?v=release-v4">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="atlas.css?v=pwa-v5">
 </head>
 <body data-view="cards" data-detail="false">
 <div class="app-shell">
@@ -26,7 +33,7 @@
   </aside>
 
   <main class="main-content">
-    <header class="topbar"><div class="breadcrumb"><span class="breadcrumb-root">SUKISUKI</span><span>/</span><span id="breadcrumb-view">すべてのカード</span></div><div class="topbar-end"><span id="library-count">図鑑を読み込み中</span><label class="language-field"><span class="visually-hidden" data-i18n="language">语言</span><select id="language-select" aria-label="语言 / 言語 / Language"><option value="ja" lang="ja" selected>日本語</option><option value="zh" lang="zh-CN">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="en" lang="en">English</option></select></label><button class="icon-button mobile-favorites" data-view="favorites" aria-label="お気に入り" data-i18n-aria="favoritesCompact">♡</button><button id="help-open" class="icon-button" aria-label="图鉴使用说明" data-i18n-aria="helpOpen">?</button></div></header>
+    <header class="topbar"><div class="breadcrumb"><span class="breadcrumb-root">SUKISUKI</span><span>/</span><span id="breadcrumb-view">すべてのカード</span></div><div class="topbar-end"><span id="library-count">図鑑を読み込み中</span><label class="language-field"><span class="visually-hidden" data-i18n="language">语言</span><select id="language-select" aria-label="语言 / 言語 / Language"><option value="ja" lang="ja" selected>日本語</option><option value="zh" lang="zh-CN">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="en" lang="en">English</option></select></label><button class="icon-button mobile-favorites" data-view="favorites" aria-label="お気に入り" data-i18n-aria="favoritesCompact">♡</button><button id="app-install-open" type="button" class="icon-button app-install-open" aria-label="ホーム画面に追加" data-i18n-aria="pwaOpen" title="ホーム画面に追加"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button id="help-open" class="icon-button" aria-label="图鉴使用说明" data-i18n-aria="helpOpen">?</button></div></header>
     <section class="page-heading">
       <div><div class="eyebrow" data-i18n="eyebrow">好きな瞬間を、コレクションに</div><h1 id="page-title">ときめく一枚が、ここに<span>。</span></h1><p id="page-description">好きなメンバーから、あなただけのカードコレクションを開いてみよう。</p></div>
       <div class="hero-stamp" aria-hidden="true"><span data-i18n="heroTop">COLLECT</span><b id="hero-main">好きを<br>集めよう</b><span data-i18n="heroBottom">KEEP THE MOMENT</span></div>
@@ -79,11 +86,21 @@
 </dialog>
 
 <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"><button id="help-close" class="dialog-close icon-button" aria-label="关闭说明" data-i18n-aria="helpClose">×</button><div class="eyebrow" data-i18n="helpEyebrow">この図鑑について</div><h2 id="help-title" data-i18n="helpTitle">図鑑の使い方</h2><p data-i18n="helpP1">グループ・メンバー・パック・レア度を組み合わせて絞り込めます。ページを切り替え、カードを選ぶとプレビューを確認できます。</p><p data-i18n="helpP2">“お気に入り”只保存在当前浏览器中。双人卡会同时出现在两位人物的筛选结果中。</p><p data-i18n="helpP3">プロモーション・記念カードは PROMO に分類され、星によるレア度は付いていません。</p><p data-i18n="helpP4">SAMPLE 透かし入りの圧縮プレビューのみを掲載しています。高解像度の原画像やそのURLは含まれません。</p><p data-i18n="sortHelp">初期表示は公式サイトのパックのリリース順（新しい順）です。同じパック内ではレア度の高い順に並びます。レア度順・パック順・名前の五十音順にも切り替えられます。公式一覧にないパックは最後に表示します。</p><p data-i18n="sourceNamesNote"></p><div class="help-foot" id="data-note"></div></dialog>
+<dialog id="app-install-dialog" class="app-install-dialog" aria-labelledby="app-install-title">
+  <button id="app-install-close" type="button" class="dialog-close icon-button" aria-label="閉じる" data-i18n-aria="pwaClose">×</button>
+  <div class="app-install-heading"><img src="icons/apple-touch-icon.png" width="64" height="64" alt=""><div><div class="eyebrow">SUKISUKI</div><h2 id="app-install-title" data-i18n="pwaTitle">ホーム画面で、もっと身近に</h2></div></div>
+  <p class="app-install-intro" data-i18n="pwaIntro">ホーム画面に追加すると、アプリのように図鑑を開けます。</p>
+  <section class="app-install-guide"><h3 data-i18n="pwaIOSLabel">iPhone・iPad</h3><p data-i18n="pwaIOSSteps">Safari でこのページを開き、共有ボタン →「ホーム画面に追加」を選択。「Webアプリとして開く」が表示された場合はオンにして追加します。</p></section>
+  <section class="app-install-guide"><h3 data-i18n="pwaOtherLabel">Android・パソコン</h3><p data-i18n="pwaAndroidSteps">下のボタン、またはブラウザーのメニューから「アプリをインストール」「ホーム画面に追加」を選びます。</p><button id="pwa-install-button" type="button" class="primary-button" data-i18n="pwaInstall" hidden>アプリを追加</button></section>
+  <section class="app-offline-panel"><div class="app-offline-heading"><h3 data-i18n="pwaOfflineTitle">オフラインでも見る</h3><span id="pwa-status" class="pwa-status" role="status" aria-live="polite"></span></div><p data-i18n="pwaOfflineDescription">一度表示した画像は端末に保存されます。すべてのプレビューを保存すると、通信なしでも全カードを見られます。</p><p class="app-offline-hint" data-i18n="pwaOfflineHint">画像の保存には通信量と端末の空き容量を使います。端末が保存データを削除した場合は、もう一度保存してください。</p><button id="pwa-offline-save" type="button" class="secondary-button" data-i18n="pwaOfflineSave">全プレビューを保存</button><p id="pwa-offline-progress" class="pwa-offline-progress" role="status" aria-live="polite"></p></section>
+  <button id="pwa-update-button" type="button" class="primary-button pwa-update-button" data-i18n="pwaUpdate" hidden>更新して開き直す</button>
+</dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <noscript>请启用 JavaScript / JavaScript を有効にしてください / Please enable JavaScript.</noscript>
-<script src="data.js?v=release-v4"></script>
-<script src="catalogue.js?v=release-v4"></script>
-<script src="i18n.js?v=release-v4"></script>
-<script src="atlas.js?v=release-v4"></script>
+<script src="data.js?v=pwa-v5"></script>
+<script src="catalogue.js?v=pwa-v5"></script>
+<script src="i18n.js?v=pwa-v5"></script>
+<script src="atlas.js?v=pwa-v5"></script>
+<script src="pwa.js?v=pwa-v5"></script>
 </body>
 </html>

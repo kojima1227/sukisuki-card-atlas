@@ -8,6 +8,9 @@
 
 上のリンクからすぐに使えます。インストールは不要です。
 
+- **iPhone でアプリのように使う**：Safari で図鑑を開く → 共有 →「ホーム画面に追加」。「Webアプリとして開く」が表示された場合はオンにして追加し、ホーム画面のアイコンから起動します。Android・パソコンでは、ブラウザーの「アプリをインストール」から追加できます。
+- **オフライン**：オンラインで一度開くと図鑑が保存され、見た画像も端末に残ります。右上の共有アイコン →「全プレビューを保存」で、通信なしでも全カードを閲覧できます。通信量と空き容量を使います。保存データが端末から削除された場合は再保存してください。更新はオンライン時に反映されます。
+
 - **探す**：「すべて」「グループ」「メンバー」「パック」から選択。グループのロゴ・メンバーの顔写真・パックの表紙を押すと、そのカードを表示します。上部の横並びの画像で切り替え、「一覧に戻る」で選び直せます。
 - **表紙**：公式のパック表紙を使用。公式表紙のない記念カードは、収録カードから選んだ SAMPLE 画像を表紙にします。
 - **言語**：右上で日本語・简体中文・繁體中文・English を選択。初期表示は日本語です。メンバー名・パック名は原文のままです。
@@ -28,6 +31,9 @@
 ## 简体中文
 
 点击上方链接即可使用，无需安装。
+
+- **iPhone 当作 App 使用**：用 Safari 打开图鉴 → 分享 →“添加到主屏幕”。如出现“作为网页 App 打开”，保持开启后添加，再从主屏幕图标启动。Android 和电脑可使用浏览器中的“安装应用”。
+- **离线浏览**：联网打开一次后，图鉴会保存到设备，看过的图片也会保存。点击右上角分享图标 →“保存全部预览”，无网络时也能查看全部卡片。保存会使用流量和设备空间；设备清除保存数据后需重新保存。联网时会更新图鉴。
 
 - **查找**：选择“全部、团体、成员、卡包”，点击团体标志、成员头像或卡包封面查看卡片。顶部横向图片栏可切换对象，“返回目录”可重新选择。
 - **封面**：优先使用官方卡包封面；没有官方封面的纪念卡，从已收录卡片中固定选一张 SAMPLE 预览作封面。
@@ -50,6 +56,9 @@
 
 點選上方連結即可使用，無須安裝。
 
+- **iPhone 當作 App 使用**：用 Safari 開啟圖鑑 → 分享 →「加入主畫面」。如出現「作為網頁 App 開啟」，保持開啟後加入，再從主畫面圖示啟動。Android 和電腦可使用瀏覽器中的「安裝應用程式」。
+- **離線瀏覽**：連線開啟一次後，圖鑑會儲存到裝置，看過的圖片也會儲存。點選右上角分享圖示 →「儲存全部預覽」，沒有網路時也能查看全部卡片。儲存會使用流量及裝置空間；裝置清除儲存資料後需重新儲存。連線時會更新圖鑑。
+
 - **尋找**：選擇「全部、團體、成員、卡包」，點選團體標誌、成員頭像或卡包封面查看卡片。頂部橫向圖片列可切換對象，「返回目錄」可重新選擇。
 - **封面**：優先使用官方卡包封面；沒有官方封面的紀念卡，從已收錄卡片中固定選一張 SAMPLE 預覽作封面。
 - **語言**：右上角可選日語、简体中文、繁體中文和英文，預設日語。成員姓名、卡包名稱保留原文。
@@ -70,6 +79,9 @@
 ## English
 
 Open the link above to use the atlas. No installation is needed.
+
+- **Use it like an iPhone app**: Open the atlas in Safari → Share → Add to Home Screen. If “Open as Web App” appears, leave it on and add, then launch from the Home Screen icon. On Android or a computer, use your browser’s “Install app” option.
+- **Offline browsing**: Open the atlas online once to save it and the images you view on your device. Select the share icon at the top right → “Save all previews” to browse every card offline. Saving uses data and device storage; save again if your device removes the stored data. The atlas updates while online.
 
 - **Browse**: Choose All, Groups, Members or Packs. Select a group logo, member portrait or pack cover to see its cards. Use the image strip to switch, or “Back to directory” to choose again.
 - **Covers**: Official pack covers take priority. Commemorative cards without an official cover use a fixed SAMPLE preview selected from the included cards.

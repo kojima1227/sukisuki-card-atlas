@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "SUKISUKI カード図鑑",
+  "short_name": "SUKISUKI図鑑",
+  "description": "SUKISUKIトレカ for KAWAII LAB. のカード図鑑",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "ja",
+  "theme_color": "#fff9fc",
+  "background_color": "#faf8fc",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

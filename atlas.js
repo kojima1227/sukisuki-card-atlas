@@ -411,6 +411,7 @@
     if(!supported(next))return;
     const openId=$('card-dialog').open?listing[detailIndex]?.id:null;
     language=next;safeStore.set('sukisuki-atlas-language-v2',next);applyLanguage();render();if(openId)showDetail(openId);
+    dispatchEvent(new Event('atlaslanguagechange'));
   }
   $('language-select').addEventListener('change',()=>setLanguage($('language-select').value));
   function navigateHistory(){const lang=new URLSearchParams(location.hash.slice(1)).get('lang');if(supported(lang)){language=lang;safeStore.set('sukisuki-atlas-language-v2',lang);applyLanguage();}state=readHash();render();}
