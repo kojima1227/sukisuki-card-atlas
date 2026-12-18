@@ -5,6 +5,7 @@
 !icons/icon-512.png
 !icons/icon-maskable-512.png
 *.jpg
+!social-preview.jpg
 *.jpeg
 *.avif
 *.heic

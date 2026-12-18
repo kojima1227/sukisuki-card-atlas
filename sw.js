@@ -1,12 +1,12 @@
 'use strict';
 // Scope is derived from this file, so project Pages and local previews are isolated.
-const APP_VERSION='pwa-v5';
+const APP_VERSION='pwa-v6';
 const BASE=new URL('./',self.location.href);
 const CACHE_PREFIX='sukisuki-'+encodeURIComponent(BASE.pathname)+'-';
 const SHELL_CACHE=CACHE_PREFIX+'shell-'+APP_VERSION;
 const IMAGE_CACHE=CACHE_PREFIX+'images-v1';
 const SHELL_FILES=['./','index.html','atlas.css','atlas.js','i18n.js','data.js','catalogue.js','pwa.js',
-  'manifest.webmanifest','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'];
+  'manifest.webmanifest','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','social-preview.jpg'];
 const CORE=new Set(SHELL_FILES.filter(x=>x!=='./'));
 let downloadActive=false;
 const cleanRequest=url=>new Request(new URL(url,BASE).href,{credentials:'same-origin'});
